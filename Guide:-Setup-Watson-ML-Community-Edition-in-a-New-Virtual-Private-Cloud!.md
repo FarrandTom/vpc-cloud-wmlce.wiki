@@ -24,7 +24,7 @@ From here you will want to create a new workspace, and fill in the following for
 
 |Field  |Description   |Example   |
 |---|---|---|
-|Workspace name   |The name for the new workspace you are creating. Select whatever you like. (Required)|create_vpc_cluster|
+|Workspace name   |The name for the new workspace you are creating. Select whatever you like. (Required)|create_-vpc_cluster|
 |Tags   |Tags can be used to help organise your resources. (Optional)  |test, tutorial   |
 |Resource group   |The resource group to deploy the infrastructure into when the schematic is triggered. (Required)   |systems-ai   |
 |Description (optional)  |Descriptive blurb to inform yourself/others what this schematic does. (Optional) | A VPC cluster with WMLCE installed on a single VSI.  |
@@ -53,6 +53,8 @@ Other important input variables are displayed below. These can be left with thei
 |`python_package_list`   | By default this will install WMLCE and Jupyterlab. There is nothing stopping you adding more packages later.|
 |`volume_name`   | Name of the block storage volume which will be used to persist user generated data.  |
 |`volume_capacity`   | The size in GB of the block storage volume in which data and logs will be persisted. NOTE: The IOPS can also be changed if more throughput is required.  |
+
+**Avoid using underscores when naming your VM, or your block volume.**
 
 If you are creating multiple VPCs it is worth noting that they will each be given unique SSH key names (`ssh_key`).
 
@@ -122,3 +124,11 @@ To simply stop, and destroy the VSI running WMLCE (and release the Floating IP a
 All of these actions are also accessible through REST APIs, or the ibmcloud CLI. This can help to automate the provisioning of infrastructure inside of production workflows.
 
 ***
+
+## Debugging and Troubleshooting
+
+Debugging should be done readily through the logging interface. If the provisioning fails, most of the time it is a temporary error, and so the best thing to do is to simply delete the associated resources, and re-apply the plan. 
+
+If that does not work be sure to go back through and check you have correctly filled in the variables. Ensure that none of your variable names include an underscore, as I have had issues with this in the past.
+
+Finally, if you are still stuck please open an [issue](https://github.com/FarrandTom/vpc-cloud-wmlce/issues) and I will get back to you ASAP!
