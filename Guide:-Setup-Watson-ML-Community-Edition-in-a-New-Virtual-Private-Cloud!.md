@@ -71,17 +71,17 @@ The input variables required for spinning up new WMLCE instances in existing VPC
 ***
 
 ## 5. 
-Now that your plan is being applied you can view the logs live. The whole process will take approximately 15 minutes.
+Now that your plan is being applied you can view the logs live. If you are installing the full WMLCE bundle the process will take approximately 40 minutes.
 
 Once the plan has been applied the logs will display three key pieces of information: 
-* The internet facing URL of your PowerAI Vision instance e.g. `https://169.48.155.123/powerai-vision`
-* The username (always `admin` as a default) and randomly generated password e.g. `vMCH82fVYNzTLLTW`
-* The private RSA key for the VSI. This will allow you to SSH into the box either to debug or administer the system. If you need to ssh into the instance you may paste the key into a file called "vision.key" set its permissions to "600" and then SSH from your laptop to the IP address. e.g.
+* The internet facing URL of your Jupyterlab workbenche.g. `https://169.48.155.123:443/lab`
+* The access token e.g. `vMCH82fVYNzTLLTW`
+* The private RSA key for the VSI. This will allow you to SSH into the box either to debug or administer the system. If you need to ssh into the instance you may paste the key into a file called "private.key" set its permissions to "600" and then SSH from your laptop to the IP address. e.g.
 
 ```
-$ vim vision.key
-$ chmod 600 vision.key
-$  ssh -i vision.key root@169.48.154.123
+$ vim private.key
+$ chmod 600 private.key
+$  ssh -i private.key root@169.48.154.123
 Welcome to Ubuntu 18.04.3 LTS (GNU/Linux 4.15.0-66-generic ppc64le)
 
  * Documentation:  https://help.ubuntu.com
@@ -113,9 +113,9 @@ root@vision-prod-vm1:~#
 ## Destroying Resources
 To destroy all of the resources associated with this plan, you can select **Actions** -> **Delete** and then remove all associated resources with the workspace and/or delete the workspace itself. 
 
-![Delete action](https://github.ibm.com/Thomas-Farrand/create_vpc_cluster/blob/master/readme-images/delete_action.png)
+![Delete action](https://github.com/FarrandTom/vpc-cloud-wmlce/blob/master/readme-images/delete_action.png)
 
-To simply stop, and destroy the VSI running PowerAI Vision (and release the Floating IP address associated) but keeping all other infrastructure related to the VPC running visit the VPC Compute page: https://cloud.ibm.com/vpc-ext/compute/vs
+To simply stop, and destroy the VSI running WMLCE (and release the Floating IP address associated) but keeping all other infrastructure related to the VPC running visit the VPC Compute page: https://cloud.ibm.com/vpc-ext/compute/vs
 
 ***
 
