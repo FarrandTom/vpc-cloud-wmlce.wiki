@@ -1,3 +1,5 @@
+## Setup Watson ML Community Edition in a New Virtual Private Cloud!
+
 This guide will walk you through how to add this git repo to IBM Cloud Schematics. Once added, the schematic can be deployed to install a dedicated instance of PowerAI Vision inside of a Virtual Private Cloud.
 
 ## Creating Resources
