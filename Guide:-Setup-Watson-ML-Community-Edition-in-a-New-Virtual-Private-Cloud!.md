@@ -5,34 +5,34 @@ This guide will walk you through how to add this git repo to IBM Cloud Schematic
 Log into https://cloud.ibm.com
 
 ## 2.
-You need this to authenticate with the [IBM Cloud Terraform provider](https://ibm-cloud.github.io/tf-ibm-docs/)- see [provider.tf](https://github.ibm.com/Thomas-Farrand/create_vpc_cluster/blob/master/provider.tf). 
+You need an IBM Cloud API Key to authenticate with the [IBM Cloud Terraform provider](https://ibm-cloud.github.io/tf-ibm-docs/)- see [provider.tf](https://github.com/FarrandTom/vpc-cloud-wmlce/blob/master/new_vpc_cluster/provider.tf). 
 
 Go to the IAM API Keys control panel at https://cloud.ibm.com/iam/apikeys and choose "Create an IBM Cloud API Key." Name it whatever you like. 
 
 Take note of the API Key- either by downloading it, or copying it to a text file, or both! **You will not be able to retrieve it again**. You can click the "eye" icon to expose the secret key temporarily- it should be a series of letters and numbers e.g. `y6_04YQqUIkqkc_Y1JJCX106URlaGrx5Cxxpl816vuim`. 
 
-![IBM Cloud API key](https://github.ibm.com/Thomas-Farrand/create_vpc_cluster/blob/master/readme-images/api_key.png)
+![IBM Cloud API key](https://github.com/FarrandTom/vpc-cloud-wmlce/blob/master/readme-images/api_key.png)
 
 ## 3. 
 Navigate to the IBM Cloud Schematics page. This can be found at this [link](https://cloud.ibm.com/schematics), or by clicking on the hamburger menu in the top left of the cloud page and scrolling down to **Schematics**. 
 
-![Schematics](https://github.ibm.com/Thomas-Farrand/create_vpc_cluster/blob/master/readme-images/schematics.png)
+![Schematics](https://github.com/FarrandTom/vpc-cloud-wmlce/blob/master/readme-images/schematics.png)
 
 From here you will want to create a new workspace, and fill in the following form- the screenshot below shows how you could choose to populate it.
 
-![Workspace form](https://github.ibm.com/Thomas-Farrand/create_vpc_cluster/blob/master/readme-images/workspace_form.png)
+![Workspace form](https://github.com/FarrandTom/vpc-cloud-wmlce/blob/master/readme-images/workspace_form.png)
 
 |Field  |Description   |Example   |
 |---|---|---|
 |Workspace name   |The name for the new workspace you are creating. Select whatever you like. (Required)|create_vpc_cluster|
 |Tags   |Tags can be used to help organise your resources. (Optional)  |test, tutorial   |
 |Resource group   |The resource group to deploy the infrastructure into when the schematic is triggered. (Required)   |systems-ai   |
-|Description (optional)  |Descriptive blurb to inform yourself/others what this schematic does. (Optional) | A VPC cluster with PowerAI Vision installed on a single VSI.  |
-|Github or Gitlab repository URL  |The repository containing the Terraform code which is used to provision the infrastructure. This should link back to this repository- as shown in the example. (Required)   |  https://github.ibm.com/Thomas-Farrand/create_vpc_cluster |
+|Description (optional)  |Descriptive blurb to inform yourself/others what this schematic does. (Optional) | A VPC cluster with WMLCE installed on a single VSI.  |
+|Github or Gitlab repository URL  |The repository containing the Terraform code which is used to provision the infrastructure. This should link back to this repository- as shown in the example. (Required)   |  https://github.com/FarrandTom/vpc-cloud-wmlce/tree/master/new_vpc_cluster |
 
 Once this form is filled in, select the **Retrieve Input Variables** button. 
 
-![Retrieve input variables](https://github.ibm.com/Thomas-Farrand/create_vpc_cluster/blob/master/readme-images/retrieve_input_variables.png)
+![Retrieve input variables](https://github.com/FarrandTom/vpc-cloud-wmlce/blob/master/readme-images/retrieve_input_variables.png)
 
 ## 4. 
 Next, we shall populate the input variables required to provision our cluster. Upon retrieving the input variables a table will appear which provides the name of the input variables, a brief description, and in some cases a default value. 
@@ -42,12 +42,7 @@ The table below lists the input variables which are to be changed from their def
 |Input Variable   |Value   |Sensitive?   |
 |---|---|---|
 |`ibmcloud_api_key`   | <Your IBM Cloud API key (see step 2)>   | Yes  |
-|`vpc_basename`   | powerai-vision-vpc (Tailor to something more memorable)  |   |
-|`install_media_access_key`   | `ea033f57c5c8424b94dd532cbb17eecc`  | Yes  |
-|`install_media_secret_access_key`   | `978465b391cfeffc8f057bd3b8d990db5564c23ffbd9d519`  | Yes  |
-|`install_media_bucket_base`   | `http://s3.direct.us-east.cloud-object-storage.appdomain.cloud/vision-cloud-trial`   | No!  |
-|`vision_deb_name`   | `powerai-vision_1.1.5.0-488.a6a155d~trial_ppc64el.deb`   |   |
-|`vision_tar_name`   | `powerai-vision-images-1.1.5.0.tar`   |   |
+|`vpc_basename`   | `wmlce-vpc` (Tailor to something more memorable)  |   |
 
 Other important input variables are displayed below. These can be left with their default values, but to tailor the infrastructure which is provisioned to your needs they should be customised. 
 
@@ -55,22 +50,23 @@ Other important input variables are displayed below. These can be left with thei
 |---|---|
 |`vm_name`   |Name of the VSI upon which PowerAI Vision will be installed.|
 |`vm_profile`   |The compute power assigned to the VSI hosting PowerAI Vision. GPU compute profiles can be viewed here: https://cloud.ibm.com/docs/vpc?topic=vpc-profiles#gpu   |
+|`python_package_list`   | By default this will install WMLCE and Jupyterlab. There is nothing stopping you adding more packages later.|
 |`volume_name`   | Name of the block storage volume which will be used to persist user generated data.  |
-|`volume_capacity`   | The size in GB of the block storage volume in which data and logs will be persisted. NOTE: The IOPS can also be specified if more throughput is required.  |
+|`volume_capacity`   | The size in GB of the block storage volume in which data and logs will be persisted. NOTE: The IOPS can also be changed if more throughput is required.  |
 
-If you are creating multiple VPCs it is worth noting that they will each require unique SSH key names (`ssh_key`).
+If you are creating multiple VPCs it is worth noting that they will each be given unique SSH key names (`ssh_key`).
 
 Next create your new plan, by selecting **Create** on the right hand pane. Finally, you will want to apply your plan. Click **Apply Plan** to kick this process off.
 
-![Apply plan button](https://github.ibm.com/Thomas-Farrand/create_vpc_cluster/blob/master/readme-images/apply_plan.png)
+![Apply plan button](https://github.com/FarrandTom/vpc-cloud-wmlce/blob/master/readme-images/apply_plan.png)
 
 Alternately you can do a "dry run" of the plan by choosing **Generate Plan**. This will show you which infrastructure is going to be provisioned by your plan.
 
 ***
 
-The input variables required for spinning up new PAIV instances in existing VPCs are slightly different, but are documented here:
-* New PAIV instance, with existing block storage: [Link](https://github.ibm.com/Thomas-Farrand/create_new_vm/wiki).
-* New PAIV instance, with new block storage: [Link](https://github.ibm.com/Thomas-Farrand/create_new_vm_plus_storage/wiki).
+The input variables required for spinning up new WMLCE instances in existing VPCs are slightly different, but are documented here:
+* New WMLCE instance, with existing block storage: [Link](https://github.com/FarrandTom/vpc-cloud-wmlce/tree/master/existing_storage).
+* New WMLCE instance, with new block storage: [Link](https://github.com/FarrandTom/vpc-cloud-wmlce/tree/master/new_storage).
 
 ***
 
