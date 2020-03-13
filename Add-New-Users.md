@@ -1,3 +1,5 @@
+## Create a new WMLCE environment, attached to a new block storage, in an existing VPC
+
 This guide will walk you through how to add this git repo to IBM Cloud Schematics. Once added, the schematic can be deployed to install a dedicated instance of Watson Machine Learning Community Edition attached to an existing block storage volume inside of an existing Virtual Private Cloud.
 
 All of the steps are identical to those described [here](https://github.com/FarrandTom/vpc-cloud-wmlce/wiki/Guide:-Setup-Watson-ML-Community-Edition-in-a-New-Virtual-Private-Cloud!) apart from step 4, therefore this tutorial should be followed in advance of this one. Alternatively, if you have a VPC setup and are familiar with IBM Cloud Schematics already you should be able to follow regardless. 
